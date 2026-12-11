@@ -1,135 +1,293 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — KK ATS</title>
-  <link rel="icon" type="image/png" href="kkats-logo.png" />
+  <title>Privacy Policy — KK ATS (LUMA, SORA &amp; HUSH)</title>
+  <meta name="description" content="Privacy Policy for KK ATS applications including LUMA Video Player, SORA, and HUSH." />
+  <link rel="icon" type="image/png" href="kk-favicon.png" />
+  <link rel="apple-touch-icon" href="kk-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #04070a;
-      --accent: #3ee0b0;
-      --glass-bg: rgba(13, 20, 28, 0.62);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --text-primary: #f2f7fa;
-      --text-secondary: #a6bac9;
-      --text-muted: #718799;
+      --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    [data-theme="dark"] {
+      --bg-base: #050a12;
+      --ambient-opacity: 0.38;
+      --ambient-filter: blur(90px) saturate(155%) brightness(0.72);
+      --glass-bg: rgba(12, 22, 38, 0.56);
+      --glass-inner: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(210, 232, 255, 0.16);
+      --glass-border-top: rgba(255, 255, 255, 0.28);
+      --glass-border-strong: rgba(130, 196, 255, 0.42);
+      --text-primary: #f4f8ff;
+      --text-secondary: rgba(218, 232, 250, 0.84);
+      --text-muted: rgba(164, 192, 224, 0.70);
+      --accent: #82c4ff;
+      --divider: rgba(200, 226, 255, 0.12);
+      --shadow: 0 20px 56px rgba(0, 0, 0, 0.48);
+      --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #e8f1fa;
+      --ambient-opacity: 0.24;
+      --ambient-filter: blur(96px) saturate(145%) brightness(1.18);
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-inner: rgba(255, 255, 255, 0.55);
+      --glass-border: rgba(28, 76, 138, 0.14);
+      --glass-border-top: rgba(255, 255, 255, 0.95);
+      --glass-border-strong: rgba(29, 98, 204, 0.34);
+      --text-primary: #0b192c;
+      --text-secondary: rgba(20, 44, 74, 0.84);
+      --text-muted: rgba(58, 86, 120, 0.78);
+      --accent: #1d62cc;
+      --divider: rgba(28, 76, 138, 0.12);
+      --shadow: 0 16px 42px rgba(16, 44, 84, 0.10);
+      --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif;
-      background: radial-gradient(circle at 80% 0%, rgba(24, 168, 128, 0.16), transparent 50%), #04070a;
+      background: var(--bg-base);
       color: var(--text-primary);
+      line-height: 1.68;
       min-height: 100vh;
-      line-height: 1.72;
-      padding: 36px 20px 72px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
-    .top-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      margin-bottom: 28px;
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
     }
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 16px; border-radius: 999px; text-decoration: none;
-      color: var(--text-primary); font-size: 13.5px;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
+
+    a:hover {
+      text-decoration: underline;
     }
-    .back-btn:hover { background: rgba(255,255,255,0.12); }
-    .card {
+
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-photo {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      opacity: var(--ambient-opacity);
+      filter: var(--ambient-filter);
+    }
+
+    .container {
+      width: min(840px, 92%);
+      margin: 0 auto;
+    }
+
+    .glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: clamp(24px, 4vw, 42px);
-      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
+      border-top-color: var(--glass-border-top);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      box-shadow: var(--shadow), var(--inset-highlight);
     }
-    h1 { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .meta { color: var(--text-muted); font-size: 13.5px; margin-bottom: 26px; }
-    h2 { font-size: 1.15rem; font-weight: 600; color: var(--accent); margin: 26px 0 8px; }
-    p, li { color: var(--text-secondary); font-size: 14.5px; }
-    ul { padding-left: 20px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
-    a { color: var(--accent); }
-    .summary-box {
-      padding: 16px 20px; border-radius: 16px; margin-bottom: 20px;
-      background: rgba(62, 224, 176, 0.09); border: 1px solid rgba(62, 224, 176, 0.28);
-      color: #dffcf3; font-size: 14.2px;
+
+    .top-bar {
+      margin: 16px auto 26px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border-strong);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-inner);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .policy-card {
+      border-radius: 28px;
+      padding: clamp(22px, 4vw, 36px);
+      margin-bottom: 44px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 24px 0 8px;
+      color: var(--text-primary);
+    }
+
+    p, li {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    ul {
+      margin: 8px 0 12px 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .highlight {
+      margin: 18px 0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border-strong);
+      font-size: 0.92rem;
+      color: var(--text-primary);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-bar">
-      <a class="back-btn" href="index.html">← Back to KK ATS</a>
-      <span style="font-size:13px; color:var(--text-muted);">KK ATS · Advanced Tough Systems</span>
-    </div>
 
-    <article class="card">
+  <div class="ambient-stage" aria-hidden="true">
+    <img class="ambient-photo" src="kkats-banner.jpg" alt="" />
+  </div>
+
+  <div class="container">
+    <nav class="top-bar glass">
+      <a href="index.html" class="brand">
+        <img src="kk-favicon.png" alt="KK ATS" />
+        <span>← Back to KK ATS</span>
+      </a>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch color theme">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
+    </nav>
+
+    <main class="policy-card glass">
       <h1>Privacy Policy</h1>
-      <div class="meta">Effective Date: December 10, 2026 · Developer: Kiran Kishore (KK ATS)</div>
+      <div class="meta">Effective Date: December 11, 2026 · Applies to LUMA Video Player, SORA, HUSH, and kkats-studio.github.io</div>
 
-      <div class="summary-box">
-        <strong>Summary:</strong> KK ATS applications (<strong>LUMA Video Player</strong>, <strong>KK Safe</strong>, and <strong>Sora File Transfer</strong>)
-        are offline-first and collect <strong>zero personal information, zero usage analytics, zero crash telemetry, and zero advertising data</strong>.
+      <div class="highlight">
+        <strong>Short version:</strong> KK ATS does not collect, store, sell, or share your personal data. All KK ATS applications contain zero advertisements, zero user accounts, and zero analytics or tracking SDKs.
       </div>
 
-      <h2>1. Applications Covered</h2>
+      <h2>1. Data We Do Not Collect</h2>
       <p>
-        This Privacy Policy applies to all software developed and published by Kiran Kishore under the developer name <strong>KK ATS</strong>:
+        We do not collect names, email addresses, device identifiers, location data, watch history, file names, transfer logs, crash telemetry, or behavioral analytics from any KK ATS application.
+      </p>
+
+      <h2>2. LUMA Video Player (Windows, Android, Linux &amp; macOS)</h2>
+      <p>
+        LUMA accesses local video and audio files strictly to index your folders, render thumbnails, load external subtitles, and play your media offline.
       </p>
       <ul>
-        <li><strong>LUMA Video Player</strong> (Windows)</li>
-        <li><strong>KK Safe</strong> (Android)</li>
-        <li><strong>Sora File Transfer</strong> (Android &amp; Windows)</li>
+        <li>Preferences, favorites, bookmarks, and playback resume timestamps remain strictly on your device.</li>
+        <li>On Android, optional internet access is used only when you choose to stream a network URL, download media, refresh the downloader engine, or check <code>luma-version.json</code> for app updates.</li>
+        <li>On Windows, Microsoft Store may independently collect standard store download diagnostics under Microsoft's own privacy statement.</li>
       </ul>
 
-      <h2>2. Personal Data Collection &amp; Third-Party Sharing</h2>
+      <h2>3. SORA (Offline File Transfer)</h2>
       <p>
-        <strong>We do not collect, transmit, rent, sell, or share any personal data with third parties.</strong> KK ATS applications require no user accounts,
-        contain no advertising networks, and include no third-party analytics or tracking SDKs.
+        SORA transfers files directly between your devices over a local Wi-Fi or hotspot connection. Files never pass through any cloud server, relay, or third-party service.
       </p>
 
-      <h2>3. How Local Files &amp; Device Data Are Used and Stored</h2>
+      <h2>4. HUSH (Offline Privacy Vault)</h2>
       <p>
-        All files and settings accessed by our apps remain strictly on your device to perform the actions you explicitly initiate:
-      </p>
-      <ul>
-        <li><strong>LUMA Video Player:</strong> Accesses only the local video, audio, subtitle, or playlist files you choose to open. Playback preferences, resume timestamps, and bookmarks are stored locally in your Windows user profile (<code>%LocalAppData%\LUMA</code>) and are never sent off your PC.</li>
-        <li><strong>User-Initiated Network Streams &amp; Media Saving (LUMA):</strong> If you manually paste a link into <em>Open Network Stream</em> or the <em>Downloader</em>, LUMA connects directly from your device to the third-party server hosting that URL to play or save the media locally. As with any web browser, the external server receives standard network request information (such as your IP address) under its own privacy policy. KK ATS does not proxy, see, monitor, or log your URLs or downloaded files. LUMA is not affiliated with any third-party platform, and users are responsible for accessing or saving only public media they have permission to use.</li>
-        <li><strong>Optional Stream &amp; Download Engine Updates (LUMA):</strong> If you manually click <em>Update Stream &amp; Download Engine</em> in Settings, LUMA connects directly to the official public GitHub repository for <code>yt-dlp</code> to save the latest executable locally in <code>%LocalAppData%\LUMA\bin</code>. No personal or device tracking data is sent during this update.</li>
-        <li><strong>KK Safe:</strong> Stores protected media locally on your Android device without uploading files to any external server.</li>
-        <li><strong>Sora File Transfer:</strong> Transfers files directly between your devices over your local Wi-Fi network without cloud servers.</li>
-      </ul>
-
-      <h2>4. User Controls &amp; Deletion</h2>
-      <p>
-        Because all app data, downloaded media, and optional engine updates are stored locally on your own device, you have complete control at any time. Clearing app data or uninstalling
-        the application (or deleting <code>%LocalAppData%\LUMA</code> on Windows) permanently removes all locally saved settings, engine files, and playback history.
+        HUSH is engineered as a 100% offline local vault. All locking, encryption, and media storage happen strictly on your own device with zero cloud backups or external servers.
       </p>
 
-      <h2>5. Distribution Platforms &amp; App Updates</h2>
+      <h2>5. Website (kkats-studio.github.io)</h2>
       <p>
-        LUMA Video Player receives app updates automatically (or manually on demand) through the Microsoft Store. When you install or update our applications through official platforms such as the Microsoft Store, those platforms may independently process store-level download or diagnostic information under their own privacy policies.
+        This website is hosted on GitHub Pages with zero advertising cookies or tracking scripts. Your Dark/Light theme preference is stored solely in your browser's local storage.
       </p>
 
-      <h2>6. Children's Privacy</h2>
+      <h2>6. Contact</h2>
       <p>
-        KK ATS applications do not collect personal information from any user, including children under 13 (or the applicable age of digital consent in your jurisdiction).
+        Questions about this privacy policy or any KK ATS application? Contact developer Kiran Kishore at
+        <a href="mailto:kkadvancedtoughsystems@gmail.com">kkadvancedtoughsystems@gmail.com</a>.
       </p>
-
-      <h2>7. Updates to This Policy</h2>
-      <p>
-        If any future feature changes how information is handled, this page will be updated with a new Effective Date before that change is released.
-      </p>
-
-      <h2>8. Contact</h2>
-      <p>
-        If you have any questions about this Privacy Policy or any KK ATS software, contact:<br/>
-        <strong>Kiran Kishore (KK ATS)</strong><br/>
-        Email: <a href="mailto:kkadvancedtoughsystems@gmail.com">kkadvancedtoughsystems@gmail.com</a>
-      </p>
-    </article>
+    </main>
   </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        localStorage.setItem("kkats_theme", mode);
+        const isDark = mode === "dark";
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeLabel.textContent = isDark ? "Light" : "Dark";
+      }
+
+      applyTheme(localStorage.getItem("kkats_theme") || "dark");
+      toggleBtn.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
 </body>
 </html>
