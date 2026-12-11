@@ -1,890 +1,1204 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KK ATS — Advanced Tough Systems</title>
-  <meta name="description" content="Independent, ad-free, zero-telemetry, offline-first software by Kiran Kishore (KK ATS). Home of LUMA Video Player, KK Safe, and Sora File Transfer." />
-  <link rel="icon" type="image/png" href="kkats-logo.png" />
+  <title>KK ATS — Calm, Offline-First Apps | LUMA, SORA &amp; HUSH</title>
+  <meta name="description" content="KK ATS (Advanced Tough Systems) crafts calm, offline-first, ad-free apps with zero telemetry. Download LUMA Video Player and explore SORA and HUSH." />
+  <link rel="icon" type="image/png" href="kk-favicon.png" />
+  <link rel="apple-touch-icon" href="kk-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
   <style>
     :root {
-      --bg-base: #04070a;
-      --bg-tint-1: rgba(24, 168, 128, 0.22);
-      --bg-tint-2: rgba(16, 98, 86, 0.18);
-      --accent: #3ee0b0;
-      --accent-soft: rgba(62, 224, 176, 0.14);
-      --accent-border: rgba(110, 240, 200, 0.34);
-      --glass-bg: rgba(13, 20, 28, 0.56);
-      --glass-bg-strong: rgba(11, 17, 25, 0.80);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-highlight: rgba(255, 255, 255, 0.06);
-      --text-primary: #f2f7fa;
-      --text-secondary: #a6bac9;
-      --text-muted: #718799;
+      --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --dyn-1: 56, 132, 214;
+      --dyn-2: 96, 178, 224;
+      --dyn-3: 32, 74, 128;
       --radius-xl: 28px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Adaptive Per-App Ambient Themes */
-    body[data-theme="luma"] {
-      --bg-tint-1: rgba(56, 132, 246, 0.26);
-      --bg-tint-2: rgba(30, 64, 155, 0.22);
-      --accent: #74b9ff;
-      --accent-soft: rgba(116, 185, 255, 0.15);
-      --accent-border: rgba(145, 202, 255, 0.38);
-    }
-    body[data-theme="kksafe"] {
-      --bg-tint-1: rgba(16, 185, 129, 0.25);
-      --bg-tint-2: rgba(6, 95, 70, 0.22);
-      --accent: #34d399;
-      --accent-soft: rgba(52, 211, 153, 0.15);
-      --accent-border: rgba(96, 232, 180, 0.38);
-    }
-    body[data-theme="sora"] {
-      --bg-tint-1: rgba(45, 212, 191, 0.24);
-      --bg-tint-2: rgba(14, 116, 144, 0.22);
-      --accent: #5eead4;
-      --accent-soft: rgba(94, 234, 212, 0.14);
-      --accent-border: rgba(125, 240, 224, 0.36);
+    [data-theme="dark"] {
+      --bg-base: #050a12;
+      --ambient-opacity: 0.44;
+      --ambient-filter: blur(88px) saturate(165%) brightness(0.75);
+      --glass-bg: rgba(12, 22, 38, 0.48);
+      --glass-strong: rgba(14, 26, 46, 0.68);
+      --glass-inner: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(210, 232, 255, 0.16);
+      --glass-border-top: rgba(255, 255, 255, 0.28);
+      --glass-border-strong: rgba(var(--dyn-2), 0.48);
+      --text-primary: #f4f8ff;
+      --text-secondary: rgba(218, 232, 250, 0.82);
+      --text-muted: rgba(164, 192, 224, 0.68);
+      --accent: rgb(var(--dyn-2));
+      --accent-soft: rgba(var(--dyn-2), 0.15);
+      --btn-grad: linear-gradient(135deg, rgba(var(--dyn-1), 0.95), rgba(var(--dyn-2), 0.95));
+      --btn-text: #ffffff;
+      --divider: rgba(200, 226, 255, 0.11);
+      --shadow: 0 20px 56px rgba(0, 0, 0, 0.48);
+      --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    [data-theme="light"] {
+      --bg-base: #e8f1fa;
+      --ambient-opacity: 0.26;
+      --ambient-filter: blur(96px) saturate(150%) brightness(1.18);
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --glass-inner: rgba(255, 255, 255, 0.48);
+      --glass-border: rgba(28, 76, 138, 0.14);
+      --glass-border-top: rgba(255, 255, 255, 0.95);
+      --glass-border-strong: rgba(var(--dyn-1), 0.36);
+      --text-primary: #0b192c;
+      --text-secondary: rgba(20, 44, 74, 0.82);
+      --text-muted: rgba(58, 86, 120, 0.78);
+      --accent: rgb(var(--dyn-1));
+      --accent-soft: rgba(var(--dyn-1), 0.11);
+      --btn-grad: linear-gradient(135deg, #1b5fd1, #3888f2);
+      --btn-text: #ffffff;
+      --divider: rgba(28, 76, 138, 0.12);
+      --shadow: 0 16px 42px rgba(16, 44, 84, 0.10);
+      --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Roboto, sans-serif;
-      background-color: var(--bg-base);
+      background: var(--bg-base);
       color: var(--text-primary);
+      line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      transition: background-color var(--transition);
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
     }
 
-    /* Calm Ambient Liquid Background */
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font);
+    }
+
+    /* Full-Page Auto-Adaptive Photo Ambient Layer */
     .ambient-stage {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       overflow: hidden;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 0%, #0b141d 0%, #04070a 72%);
     }
-    .orb {
+
+    .ambient-photo {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      object-fit: cover;
+      opacity: var(--ambient-opacity);
+      filter: var(--ambient-filter);
+      transform: scale(1.06);
+      transition: opacity 0.6s var(--ease), filter 0.6s var(--ease);
+    }
+
+    .ambient-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(110px);
-      transition: background var(--transition), transform 1.2s ease;
-      will-change: transform;
-    }
-    .orb-1 {
-      width: 58vw; height: 58vw; max-width: 760px; max-height: 760px;
-      top: -18%; right: -10%;
-      background: radial-gradient(circle, var(--bg-tint-1), transparent 70%);
-      animation: drift 18s ease-in-out infinite alternate;
-    }
-    .orb-2 {
-      width: 52vw; height: 52vw; max-width: 680px; max-height: 680px;
-      bottom: -20%; left: -12%;
-      background: radial-gradient(circle, var(--bg-tint-2), transparent 70%);
-      animation: drift 22s ease-in-out infinite alternate-reverse;
-    }
-    @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(28px, 22px) scale(1.06); }
+      filter: blur(95px);
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
     }
 
-    /* Liquid Glass Surface */
+    .orb-1 {
+      width: min(56vw, 560px);
+      height: min(56vw, 560px);
+      top: -12%;
+      right: -8%;
+      background: radial-gradient(circle, rgba(var(--dyn-2), 0.55), transparent 70%);
+    }
+
+    .orb-2 {
+      width: min(52vw, 520px);
+      height: min(52vw, 520px);
+      bottom: -14%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(var(--dyn-1), 0.48), transparent 70%);
+      animation-delay: -7s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-24px, 28px, 0) scale(1.08); }
+    }
+
+    /* Liquid Glass Material */
     .glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(145%);
-      -webkit-backdrop-filter: blur(24px) saturate(145%);
       border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 18px 48px rgba(0, 0, 0, 0.38);
-      transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
-    }
-    .glass-hover:hover {
-      border-color: var(--accent-border);
-      transform: translateY(-2px);
+      border-top-color: var(--glass-border-top);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      box-shadow: var(--shadow), var(--inset-highlight);
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
 
-    /* Floating Top Navigation */
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Sticky Floating Navbar */
     .nav-wrap {
       position: sticky;
-      top: 16px;
-      z-index: 40;
-      max-width: 1120px;
-      margin: 16px auto 0;
-      padding: 0 20px;
+      top: 14px;
+      z-index: 60;
+      padding-top: 14px;
     }
-    .nav-bar {
+
+    .navbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 10px 14px 10px 18px;
-      border-radius: 999px;
-      background: rgba(9, 15, 22, 0.72);
+      gap: 12px;
+      padding: 9px 12px 9px 14px;
+      border-radius: var(--radius-pill);
     }
-    .brand-btn {
-      display: flex; align-items: center; gap: 11px;
-      background: none; border: none; color: var(--text-primary);
-      cursor: pointer; text-decoration: none;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 0.94rem;
+      white-space: nowrap;
     }
-    .brand-avatar {
-      width: 34px; height: 34px; border-radius: 10px;
-      object-fit: cover; border: 1px solid rgba(255,255,255,0.16);
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--glass-border-strong);
     }
-    .brand-name { font-weight: 600; font-size: 14.5px; letter-spacing: 0.1em; }
+
     .nav-links {
-      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .nav-link {
-      background: transparent; border: 1px solid transparent;
-      color: var(--text-secondary); font-size: 13.5px; font-weight: 500;
-      padding: 8px 14px; border-radius: 999px; cursor: pointer;
-      transition: all 0.25s ease; text-decoration: none;
+
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .nav-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.06); }
-    .nav-link.active {
+
+    .nav-links a:hover {
+      background: var(--glass-inner);
       color: var(--text-primary);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-inner);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s var(--ease);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--glass-border-strong);
       background: var(--accent-soft);
-      border-color: var(--accent-border);
     }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .menu-toggle {
-      display: none; background: rgba(255,255,255,0.07); border: 1px solid var(--glass-border);
-      color: var(--text-primary); width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
-      font-size: 18px;
-    }
-
-    /* Buttons & Badges */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
-      cursor: pointer; text-decoration: none; border: 1px solid var(--glass-border);
-      transition: all 0.25s ease; color: var(--text-primary);
-      background: rgba(255,255,255,0.06);
-    }
-    .btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.22); }
-    .btn-accent {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: #ffffff;
-    }
-    .btn-accent:hover {
-      background: rgba(255,255,255,0.16);
-      box-shadow: 0 0 24px var(--accent-soft);
-    }
-    .btn-sm { padding: 7px 14px; font-size: 12.5px; }
-    .btn-disabled { opacity: 0.6; cursor: not-allowed; pointer-events: none; }
-
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
-      letter-spacing: 0.02em; border: 1px solid var(--glass-border);
-      background: rgba(255,255,255,0.05); color: var(--text-secondary);
-    }
-    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .badge-live { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.14); }
-    .badge-launch { color: #bfdbfe; border-color: rgba(96, 165, 250, 0.35); background: rgba(59, 130, 246, 0.14); }
-    .badge-soon { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.32); background: rgba(16, 185, 129, 0.11); }
-    .badge-beta { color: #99f6e4; border-color: rgba(45, 212, 191, 0.35); background: rgba(20, 184, 166, 0.14); }
-
-    /* Main Container & Views */
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 42px 20px 80px;
-    }
-    .view { display: none; animation: fadeIn 0.4s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Typography */
-    h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; }
-    h2 { font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 600; letter-spacing: -0.02em; }
-    h3 { font-size: 1.15rem; font-weight: 600; }
-    .subtitle { color: var(--text-secondary); font-size: 1.03rem; max-width: 650px; }
-    .section-head { margin-bottom: 26px; display: flex; flex-direction: column; gap: 8px; }
 
     /* Hero */
     .hero {
+      padding: 28px 0 32px;
       text-align: center;
-      padding: 52px 28px;
-      border-radius: var(--radius-xl);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 34px;
-      position: relative;
-      overflow: hidden;
     }
-    .hero-logo-frame {
-      width: min(360px, 82vw);
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    }
-    .hero-logo-frame img { width: 100%; display: block; }
-    .hero-pillars {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-      margin-top: 4px;
-    }
-    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
 
-    /* Grids & Cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .card {
-      padding: 26px;
-      border-radius: var(--radius-lg);
+    .banner-shell {
+      border-radius: var(--radius-xl);
+      padding: 10px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .banner-shell img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border-strong);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 4.2vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 26px;
+      color: var(--text-secondary);
+      font-size: clamp(0.94rem, 1.4vw, 1.04rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--btn-grad);
+      color: var(--btn-text);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 28px rgba(var(--dyn-1), 0.34);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(var(--dyn-1), 0.46);
+    }
+
+    .btn-glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-border-top);
+      color: var(--text-primary);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-strong);
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--glass-border-strong);
+      white-space: nowrap;
+    }
+
+    .pill-soon {
+      background: var(--glass-inner);
+      color: var(--text-muted);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* App Showcase Card */
+    .app-panel {
+      border-radius: var(--radius-xl);
+      padding: clamp(20px, 3vw, 30px);
       display: flex;
       flex-direction: column;
+      gap: 22px;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
       gap: 14px;
     }
-    .card p { color: var(--text-secondary); font-size: 14px; }
-    .card-footer { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
-    /* App Theme Switcher Tabs */
-    .app-tabs {
-      display: inline-flex; flex-wrap: wrap; gap: 8px;
-      padding: 6px; border-radius: 999px; margin-bottom: 24px;
+    .app-header h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
-    .app-tab {
-      background: transparent; border: 1px solid transparent; color: var(--text-secondary);
-      padding: 9px 20px; border-radius: 999px; font-size: 14px; font-weight: 500;
-      cursor: pointer; transition: all 0.25s ease;
-    }
-    .app-tab.active {
-      background: var(--accent-soft); border-color: var(--accent-border); color: #ffffff;
-    }
-    .app-panel { display: none; animation: fadeIn 0.35s ease; }
-    .app-panel.active { display: block; }
 
-    /* Screenshots Gallery */
+    .app-header p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 680px;
+      margin-top: 6px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* Per-OS Download Matrix */
+    .os-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .os-card {
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease);
+    }
+
+    .os-card:hover {
+      border-color: var(--glass-border-strong);
+      transform: translateY(-2px);
+    }
+
+    .os-card.is-soon {
+      opacity: 0.82;
+    }
+
+    .os-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .os-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .os-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .os-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .os-action {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .store-badge-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+    }
+
+    ms-store-badge::part(img) {
+      max-height: 46px;
+      border-radius: 8px;
+    }
+
+    .sub-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sub-link:hover {
+      text-decoration: underline;
+    }
+
+    .install-note {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(var(--dyn-1), 0.08);
+      border: 1px solid var(--glass-border);
+    }
+
+    .btn-disabled {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px dashed var(--glass-border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-align: center;
+      cursor: not-allowed;
+    }
+
+    /* Compact 4-OS Strip for Upcoming Apps (SORA & HUSH) */
+    .upcoming-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-os-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .mini-os {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border);
+      font-size: 0.82rem;
+    }
+
+    .mini-os strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mini-os span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Showcase Gallery */
     .gallery-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
+
     .shot-card {
-      border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border);
-      cursor: zoom-in; background: rgba(0,0,0,0.35); transition: transform 0.3s ease, border-color 0.3s ease;
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      cursor: zoom-in;
+      overflow: hidden;
     }
-    .shot-card:hover { transform: translateY(-3px); border-color: var(--accent-border); }
-    .shot-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-    .shot-caption { padding: 10px 14px; font-size: 12.5px; color: var(--text-secondary); }
 
-    /* Comparison Table */
-    .compare-wrap { overflow-x: auto; border-radius: var(--radius-lg); margin-top: 22px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
-    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    th { color: var(--text-primary); font-weight: 600; background: rgba(255,255,255,0.03); }
-    td { color: var(--text-secondary); }
-    td strong { color: var(--text-primary); font-weight: 500; }
-    tr:last-child td { border-bottom: none; }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--glass-border-strong);
+    }
 
-    /* Feature List */
-    .feature-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .feature-list li {
-      padding: 13px 16px; border-radius: var(--radius-md);
-      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.07);
-      font-size: 13.8px; color: var(--text-secondary);
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
     }
-    .feature-list li strong { color: var(--text-primary); display: block; margin-bottom: 2px; font-weight: 500; }
 
-    /* FAQ Accordion */
-    .faq-item {
-      border-radius: var(--radius-md); overflow: hidden; margin-bottom: 12px;
+    .shot-caption {
+      padding: 10px 6px 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
-    .faq-q {
-      width: 100%; text-align: left; background: none; border: none; color: var(--text-primary);
-      padding: 18px 20px; font-size: 14.5px; font-weight: 500; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .faq-a {
-      display: none; padding: 0 20px 18px; color: var(--text-secondary); font-size: 14px;
-    }
-    .faq-item.open .faq-a { display: block; }
-    .faq-plus { color: var(--accent); font-size: 18px; transition: transform 0.25s ease; }
-    .faq-item.open .faq-plus { transform: rotate(45deg); }
 
-    /* Modal & Lightbox */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 80;
-      background: rgba(3, 6, 10, 0.78); backdrop-filter: blur(12px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
     }
-    .modal-backdrop.open { display: flex; animation: fadeIn 0.25s ease; }
-    .modal-box {
-      width: 100%; max-width: 420px; border-radius: 24px; padding: 26px;
-      background: var(--glass-bg-strong); text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
-    }
-    .qr-box {
-      background: #ffffff; padding: 12px; border-radius: 18px; width: 204px; height: 204px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .qr-box img { width: 180px; height: 180px; display: block; }
-    .upi-chip {
-      width: 100%; padding: 12px 14px; border-radius: 14px;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .lightbox-img { max-width: 92vw; max-height: 86vh; border-radius: 18px; border: 1px solid var(--glass-border); }
 
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
-      z-index: 99; padding: 11px 20px; border-radius: 999px; font-size: 13.5px;
-      background: rgba(12, 22, 32, 0.92); border: 1px solid var(--accent-border);
-      color: #ffffff; opacity: 0; pointer-events: none; transition: all 0.3s ease;
+    details.faq-item {
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      color: var(--text-secondary);
+      font-size: 0.89rem;
+    }
 
     /* Footer */
     footer {
-      max-width: 1120px; margin: 0 auto; padding: 26px 20px 44px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
-      color: var(--text-muted); font-size: 13px;
+      margin-top: 28px;
+      padding: 28px 0 46px;
+      border-top: 1px solid var(--divider);
+      color: var(--text-muted);
+      font-size: 0.86rem;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a, .footer-links button {
-      color: var(--text-secondary); text-decoration: none; background: none; border: none;
-      cursor: pointer; font-size: 13px; transition: color 0.2s ease;
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
     }
-    .footer-links a:hover, .footer-links button:hover { color: var(--text-primary); }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(4, 9, 18, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96%;
+      max-height: 88vh;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65);
+    }
 
     @media (max-width: 860px) {
-      .grid-3, .grid-2, .gallery-grid, .feature-list { grid-template-columns: 1fr; }
-      .nav-bar { border-radius: 22px; flex-wrap: wrap; }
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-      .nav-links { display: none; width: 100%; padding-top: 10px; flex-direction: column; align-items: stretch; }
-      .nav-links.open { display: flex; }
-      .nav-link { text-align: left; }
+      .nav-links {
+        display: none;
+      }
+      .os-grid,
+      .upcoming-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .banner-shell {
+        padding: 6px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mini-os-grid {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        padding: 8px 10px 8px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
-<body data-theme="studio">
-  <div class="ambient-stage">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+<body>
+
+  <!-- Auto-Adaptive Photo Ambient Background -->
+  <div class="ambient-stage" aria-hidden="true">
+    <img id="ambientPhoto" class="ambient-photo" src="kkats-banner.jpg" alt="" />
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
   </div>
 
-  <!-- Navigation -->
-  <div class="nav-wrap">
-    <nav class="nav-bar glass" aria-label="Main Navigation">
-      <a href="#home" class="brand-btn" data-nav="home">
-        <img src="kkats-logo.png" alt="KK ATS" class="brand-avatar" />
-        <span class="brand-name">KK ATS</span>
+  <!-- Sticky Floating Navbar -->
+  <div class="container nav-wrap">
+    <nav class="navbar glass" aria-label="Primary navigation">
+      <a href="#" class="brand">
+        <img src="kk-favicon.png" alt="KK ATS Logo" />
+        <span>KK ATS</span>
       </a>
-
-      <div class="nav-links" id="navLinks">
-        <button class="nav-link active" data-nav="home">Home</button>
-        <button class="nav-link" data-nav="apps">Apps</button>
-        <button class="nav-link" data-nav="download">Download</button>
-        <button class="nav-link" data-nav="about">About</button>
-        <button class="nav-link" data-nav="help">Help &amp; Feedback</button>
-        <a class="nav-link" href="privacy.html">Privacy</a>
+      <div class="nav-links">
+        <a href="#luma">LUMA</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#upcoming">SORA &amp; HUSH</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
       </div>
-
-      <div class="nav-actions">
-        <button class="btn btn-accent btn-sm" id="openSupportBtn">♡ Support Me</button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
-      </div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch color theme">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Light</span>
+      </button>
     </nav>
   </div>
 
-  <main>
-    <!-- ==================== HOME ==================== -->
-    <section id="view-home" class="view active">
-      <div class="hero glass">
-        <div class="badge"><span class="badge-dot"></span> Advanced Tough Systems · Independent Software</div>
-        <div class="hero-logo-frame">
-          <img src="kkats-logo.png" alt="KK ATS Shield Logo" />
-        </div>
-        <h1>Quiet, fast software<br/>that respects your space.</h1>
-        <p class="subtitle">
-          Built by Kiran Kishore under KK ATS. Every app is crafted to feel calm, responsive, and dependable —
-          completely free of ads, accounts, and background telemetry.
-        </p>
-        <div class="hero-pillars">
-          <span class="badge">Ad-Free Forever</span>
-          <span class="badge">Zero Telemetry</span>
-          <span class="badge">Offline-First</span>
-          <span class="badge">Lightweight by Design</span>
-        </div>
-        <div class="hero-cta">
-          <button class="btn btn-accent" data-nav="apps">Explore Apps</button>
-          <button class="btn" data-nav="download">View Releases</button>
-        </div>
-      </div>
+  <!-- Hero -->
+  <header class="container hero reveal">
+    <div class="banner-shell glass">
+      <img id="heroBanner" src="kkats-banner.jpg" alt="KK ATS — Advanced Tough Systems: Offline, Zero Ads, Total Privacy" decoding="async" />
+    </div>
+    <div class="eyebrow">Offline · Zero Ads · Total Privacy</div>
+    <h1>Quiet, high-craft software built for focus.</h1>
+    <p>
+      KK ATS (Advanced Tough Systems) builds lightweight, liquid-glass apps for Windows, Android, Linux, and macOS.
+      No accounts, no trackers, no ad bloat—just calm tools that respect your device.
+    </p>
+    <div class="hero-actions">
+      <a href="#luma" class="btn-primary">Download LUMA</a>
+      <a href="#upcoming" class="btn-glass">Explore SORA &amp; HUSH</a>
+    </div>
+  </header>
 
+  <main class="container">
+    <!-- LUMA Video Player (All 4 OS Targets) -->
+    <section id="luma" class="reveal">
       <div class="section-head">
-        <h2>The KK ATS Suite</h2>
-        <p class="subtitle">Select any app to preview its workspace and adaptive theme.</p>
+        <div>
+          <h2>LUMA Video Player</h2>
+          <p>A serene Liquid Glass 4K HDR media player — 100% free with zero telemetry.</p>
+        </div>
+        <span class="pill">Available Now</span>
       </div>
 
-      <div class="grid-3">
-        <article class="card glass glass-hover">
-          <span class="badge badge-launch">Windows · Launching Soon on Microsoft Store</span>
-          <h3>LUMA Video Player</h3>
-          <p>A modern Liquid Glass desktop media player powered by libmpv &amp; FFmpeg. Play, relax, and escape without clutter.</p>
-          <div class="card-footer">
-            <button class="btn btn-sm btn-accent" data-open-app="luma">Inspect LUMA →</button>
+      <div class="app-panel glass">
+        <div class="app-header">
+          <div>
+            <h3>Choose Your Platform</h3>
+            <p>
+              Hardware-accelerated 4K, HEVC, AV1 &amp; MKV playback with Geist subtitles, strict auto-resume,
+              custom light-beam scrubbing, dedicated Bookmarks, and zero ads.
+            </p>
           </div>
-        </article>
+          <div class="chip-row">
+            <span class="chip">4K HDR</span>
+            <span class="chip">Geist Subtitles</span>
+            <span class="chip">200% Boost</span>
+            <span class="chip">Offline First</span>
+          </div>
+        </div>
 
-        <article class="card glass glass-hover">
-          <span class="badge badge-soon">Android · Coming Soon</span>
-          <h3>KK Safe</h3>
-          <p>An offline, ad-free personal media vault for Android. Keep private photos and files secured locally on your device.</p>
-          <div class="card-footer">
-            <button class="btn btn-sm btn-accent" data-open-app="kksafe">Inspect KK Safe →</button>
-          </div>
-        </article>
+        <div class="os-grid">
+          <!-- Windows -->
+          <article class="os-card">
+            <div class="os-top">
+              <div class="os-name">
+                <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.3L21 3V11.5H11.5V4.3ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.7V12.5Z"/></svg>
+                <span>Windows 10 &amp; 11</span>
+              </div>
+              <span class="pill">Microsoft Store</span>
+            </div>
+            <p class="os-desc">
+              Verified MSIX package distributed via the Microsoft Store for one-click installs and effortless automatic updates.
+            </p>
+            <div class="os-action">
+              <div class="store-badge-wrap">
+                <ms-store-badge
+                  id="msStoreBadge"
+                  productid="9N5J9MZGXF3C"
+                  productname="LUMA Video Player"
+                  cid="kkats_website"
+                  window-mode="full"
+                  theme="light"
+                  language="en-us"
+                  animation="on">
+                </ms-store-badge>
+              </div>
+              <a class="sub-link" href="https://apps.microsoft.com/detail/9N5J9MZGXF3C?cid=kkats_website" target="_blank" rel="noopener noreferrer">
+                Open LUMA on Microsoft Store ↗
+              </a>
+            </div>
+          </article>
 
-        <article class="card glass glass-hover">
-          <span class="badge badge-beta">Android &amp; Windows · Testing Phase</span>
-          <h3>Sora File Transfer</h3>
-          <p>A calm, high-speed local Wi-Fi file transfer utility built to move videos and folders between phone and PC with zero cables.</p>
-          <div class="card-footer">
-            <button class="btn btn-sm btn-accent" data-open-app="sora">Inspect Sora →</button>
-          </div>
-        </article>
+          <!-- Android -->
+          <article class="os-card">
+            <div class="os-top">
+              <div class="os-name">
+                <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.5.5 0 00-.86-.5l-1.88 3.24a10.4 10.4 0 00-9.4 0L5.42 5.8a.5.5 0 00-.86.5L6.4 9.48A9.8 9.8 0 002 17.5h20a9.8 9.8 0 00-4.4-8.02zM8.5 14.5a1 1 0 110-2 1 1 0 010 2zm7 0a1 1 0 110-2 1 1 0 010 2z"/></svg>
+                <span>Android</span>
+              </div>
+              <span id="androidVersionBadge" class="pill">v1.0.0 · arm64-v8a</span>
+            </div>
+            <p class="os-desc">
+              libmpv engine with network URL streaming (manual quality, audio &amp; captions), Share-to-LUMA downloader, and frosted in-app auto-updates.
+            </p>
+            <div class="os-action">
+              <a
+                id="androidDownloadBtn"
+                class="btn-primary"
+                href="https://github.com/kkats-studio/kkats-studio.github.io/releases/download/v1.0.0/app-arm64-v8a-release.apk">
+                Download LUMA Android (v1.0.0)
+              </a>
+              <div class="install-note">
+                <strong>First-time install:</strong> Android asks once to <em>Allow from this source</em> for direct APKs. Permanently signed by KK ATS for seamless in-app updates.
+              </div>
+            </div>
+          </article>
+
+          <!-- Linux -->
+          <article class="os-card is-soon">
+            <div class="os-top">
+              <div class="os-name">
+                <svg class="os-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 20h8M12 18v2M7 9l3 2.5L7 14M12 14h4"/></svg>
+                <span>Linux</span>
+              </div>
+              <span class="pill pill-soon">Coming Soon</span>
+            </div>
+            <p class="os-desc">
+              Native AppImage &amp; Flatpak builds engineered for Ubuntu, Linux Mint, Arch, and Fedora desktops.
+            </p>
+            <div class="os-action">
+              <div class="btn-disabled">Linux Build — Coming Soon</div>
+            </div>
+          </article>
+
+          <!-- macOS -->
+          <article class="os-card is-soon">
+            <div class="os-top">
+              <div class="os-name">
+                <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 12.64c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.47.74-3.11.74-.64 0-1.63-.72-2.68-.7-1.38.02-2.65.8-3.36 2.04-1.44 2.5-.37 6.2 1.03 8.23.68.99 1.5 2.1 2.57 2.06 1.03-.04 1.42-.67 2.67-.67 1.24 0 1.6.67 2.69.65 1.11-.02 1.81-1.01 2.49-2 .79-1.15 1.11-2.26 1.13-2.32-.02-.01-2.18-.84-2.21-3.32zM14.3 6.53c.57-.69.95-1.65.85-2.61-.82.03-1.82.55-2.41 1.24-.53.61-.99 1.59-.87 2.53.92.07 1.86-.47 2.43-1.16z"/></svg>
+                <span>macOS</span>
+              </div>
+              <span class="pill pill-soon">Coming Soon</span>
+            </div>
+            <p class="os-desc">
+              Universal Apple Silicon &amp; Intel build crafted to blend naturally with macOS Liquid Glass.
+            </p>
+            <div class="os-action">
+              <div class="btn-disabled">macOS Build — Coming Soon</div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== APPS ==================== -->
-    <section id="view-apps" class="view">
+    <!-- Showcase Gallery (Hovering updates ambient photo backdrop!) -->
+    <section id="showcase" class="reveal">
       <div class="section-head">
-        <h2>Applications</h2>
-        <p class="subtitle">Each app carries its own calm visual identity while sharing the same offline-first core.</p>
+        <div>
+          <h2>Inside LUMA</h2>
+          <p>Hover to shift the ambient mood · Tap any preview to inspect full size.</p>
+        </div>
       </div>
 
-      <div class="app-tabs glass">
-        <button class="app-tab active" data-app-tab="luma">LUMA Video Player</button>
-        <button class="app-tab" data-app-tab="kksafe">KK Safe</button>
-        <button class="app-tab" data-app-tab="sora">Sora File Transfer</button>
+      <div class="gallery-grid">
+        <div class="shot-card glass" data-full="luma-home.png">
+          <img src="luma-home.png" alt="LUMA Home Library" loading="lazy" decoding="async" />
+          <div class="shot-caption">Sanctuary Library &amp; Folders</div>
+        </div>
+        <div class="shot-card glass" data-full="luma-player.png">
+          <img src="luma-player.png" alt="LUMA Video Player HUD" loading="lazy" decoding="async" />
+          <div class="shot-caption">Liquid Glass Player HUD</div>
+        </div>
+        <div class="shot-card glass" data-full="luma-settings.png">
+          <img src="luma-settings.png" alt="LUMA Settings Workspace" loading="lazy" decoding="async" />
+          <div class="shot-caption">Themes, Blur &amp; Engine Controls</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Ecosystem: SORA & HUSH (Per-OS Coming Soon) -->
+    <section id="upcoming" class="reveal">
+      <div class="section-head">
+        <div>
+          <h2>Next from KK ATS</h2>
+          <p>Two focused, offline-first companions currently in active development.</p>
+        </div>
       </div>
 
-      <!-- LUMA Panel -->
-      <div id="app-luma" class="app-panel active">
-        <div class="card glass">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+      <div class="upcoming-grid">
+        <!-- SORA -->
+        <article class="app-panel glass">
+          <div class="app-header">
             <div>
-              <span class="badge badge-launch" id="lumaStatusBadge">v1.0.0 · Launching Soon on Microsoft Store</span>
-              <h2 style="margin-top:10px;">LUMA Video Player</h2>
-              <p style="margin-top:6px; max-width:680px;">
-                Built for Windows 10 &amp; 11 with .NET 10, AVX2 libmpv, and FFmpeg. Universal format playback wrapped in a calm,
-                auto-hiding Liquid Glass interface engineered to stay cool and smooth on integrated GPUs.
+              <h3>SORA</h3>
+              <p>
+                High-speed local peer-to-peer file transfer engineered to move multi-gigabyte videos and nested folders between devices with zero internet, zero compression, and zero cloud limits.
               </p>
             </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button class="btn btn-accent" data-nav="download">Release Status →</button>
-            </div>
+            <span class="pill pill-soon">Coming Soon</span>
           </div>
 
-          <ul class="feature-list" style="margin-top:12px;">
-            <li><strong>Zero-Stutter Direct3D 11 Playback</strong>Hardware-accelerated decoding for MKV, MP4, HEVC, AV1, HDR10, and FLAC.</li>
-            <li><strong>Instant Sanctuary Resume</strong>Remembers exact timestamp, audio track, subtitle track, and speed per file automatically.</li>
-            <li><strong>Live Thumbnail Hover &amp; Clean Subtitles</strong>FFmpeg scrub previews, human-readable language pills, live font switching, and borderless outlines.</li>
-            <li><strong>Streaming, Media Saver &amp; Studio Tools</strong>Live stream quality switching, multi-threaded offline saving (MP4/MKV/MP3/FLAC + subtitles), Turbo mode, 10-band equalizer, GPU CAS sharpening shaders, lossless A–B clip export, and Media Info inspector.</li>
-          </ul>
-
-          <div class="gallery-grid">
-            <div class="shot-card" data-lightbox="luma-home.png">
-              <img src="luma-home.png" alt="LUMA Home Sanctuary" loading="lazy" />
-              <div class="shot-caption">Home Sanctuary · Minimalist Liquid Glass</div>
-            </div>
-           <div class="shot-card" data-lightbox="luma-player.png">
-              <img src="luma-player.png" alt="LUMA 4K Video Playback" loading="lazy" />
-              <div class="shot-caption">4K Playback · Auto-Hiding Glass Dock</div>
-            </div>
-            <div class="shot-card" data-lightbox="luma-settings.png">
-              <img src="luma-settings.png" alt="LUMA Settings Workspace" loading="lazy" />
-              <div class="shot-caption">Organized Settings &amp; Media Controls</div>
-            </div>
+          <div class="chip-row">
+            <span class="chip">Raw Local Hotspot Speed</span>
+            <span class="chip">Multi-GB Resume</span>
+            <span class="chip">Folder Hierarchy</span>
           </div>
 
-          <div style="margin-top:24px;">
-            <h3>How LUMA Is Different From Traditional Players (Like VLC)</h3>
-            <p style="margin-top:6px;">
-              VLC set the gold standard for free, reliable playback. LUMA respects that spirit while reimagining the everyday viewing experience for modern Windows screens:
-            </p>
-            <div class="compare-wrap glass">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Experience</th>
-                    <th>Traditional Players (VLC)</th>
-                    <th>LUMA Video Player</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Interface</strong></td>
-                    <td>Classic early-2000s toolbar menus and nested dialog boxes</td>
-                    <td>Calm <strong>Liquid Glass</strong> workspace with zero-GPU-idle auto-hiding HUD</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Per-File Memory</strong></td>
-                    <td>Basic resume prompt</td>
-                    <td>Automatically restores timestamp, audio language, subtitle track, and speed</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Timeline &amp; Subtitles</strong></td>
-                    <td>No hover frame preview; raw track tags</td>
-                    <td><strong>Live FFmpeg frame thumbnails</strong>, clean language pills, live font switching &amp; borderless outlines</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Picture Enhancement</strong></td>
-                    <td>Manual advanced preferences</td>
-                    <td>Built-in <strong>GPU CAS sharpening shaders</strong>, HDR tone mapping &amp; hardware decoding profiles</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Everyday Utilities</strong></td>
-                    <td>Separate menus for clipping/converting</td>
-                    <td>One-click <strong>Media Info Inspector</strong>, lossless A–B clip export, recording &amp; audio extraction</td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="mini-os-grid">
+            <div class="mini-os"><strong>Android</strong><span>Coming Soon</span></div>
+            <div class="mini-os"><strong>Windows</strong><span>Coming Soon</span></div>
+            <div class="mini-os"><strong>Linux</strong><span>Coming Soon</span></div>
+            <div class="mini-os"><strong>macOS</strong><span>Coming Soon</span></div>
+          </div>
+        </article>
+
+        <!-- HUSH -->
+        <article class="app-panel glass">
+          <div class="app-header">
+            <div>
+              <h3>HUSH</h3>
+              <p>
+                Next-generation offline privacy vault replacing KK Safe. Rebuilt from scratch as a quiet companion to LUMA for local-only encrypted media and file protection with zero cloud servers.
+              </p>
             </div>
+            <span class="pill pill-soon">Coming Soon</span>
           </div>
-        </div>
-      </div>
 
-      <!-- KK Safe Panel -->
-      <div id="app-kksafe" class="app-panel">
-        <div class="card glass">
-          <span class="badge badge-soon">Android · Coming Soon</span>
-          <h2>KK Safe</h2>
-          <p style="max-width:680px;">
-            A lightweight, 100% offline personal media vault for Android. Built for people who want simple, private local protection without cloud uploads, forced sign-ins, or intrusive advertisements.
-          </p>
-          <ul class="feature-list" style="margin-top:8px;">
-            <li><strong>100% Offline Vault</strong>Your photos and videos never leave your phone — zero cloud servers, zero external sync.</li>
-            <li><strong>Zero Ads &amp; Zero Trackers</strong>No banner ads, no popups, no analytics SDKs running in the background.</li>
-            <li><strong>Clean Minimal Interface</strong>Fast startup and uncluttered navigation built for daily privacy.</li>
-            <li><strong>Lightweight Footprint</strong>Designed to stay snappy even on everyday Android hardware.</li>
-          </ul>
-          <div class="card-footer">
-            <span class="badge badge-soon">Official KK ATS release coming soon</span>
+          <div class="chip-row">
+            <span class="chip">100% Offline Vault</span>
+            <span class="chip">Local Encryption</span>
+            <span class="chip">Zero Accounts</span>
           </div>
-        </div>
-      </div>
 
-      <!-- Sora Panel -->
-      <div id="app-sora" class="app-panel">
-        <div class="card glass">
-          <span class="badge badge-beta">Android &amp; Windows · Testing Phase</span>
-          <h2>Sora File Transfer</h2>
-          <p style="max-width:680px;">
-            Sora is an upcoming local-network file transfer companion designed for effortless, high-speed transfers between Android and Windows — no USB cables, no internet upload limits, and no account pairing.
-          </p>
-          <ul class="feature-list" style="margin-top:8px;">
-            <li><strong>Direct Local Wi-Fi Speed</strong>Move large videos, folders, and documents directly over your local network.</li>
-            <li><strong>Cross-Platform Pairing</strong>Built to bridge Android phones and Windows PCs effortlessly.</li>
-            <li><strong>Zero Cloud Middlemen</strong>Files travel directly device-to-device without touching external servers.</li>
-            <li><strong>Currently in Testing Phase</strong>Polishing stability, multi-file reliability, and speed before its public v1.0 release.</li>
-          </ul>
-          <div class="card-footer">
-            <span class="badge badge-beta">In Testing Phase — Public Release Coming After Testing</span>
+          <div class="mini-os-grid">
+            <div class="mini-os"><strong>Android</strong><span>Coming Soon</span></div>
+            <div class="mini-os"><strong>Windows</strong><span>Coming Soon</span></div>
+            <div class="mini-os"><strong>Linux</strong><span>Coming Soon</span></div>
+            <div class="mini-os"><strong>macOS</strong><span>Coming Soon</span></div>
           </div>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- ==================== DOWNLOAD ==================== -->
-    <section id="view-download" class="view">
+    <!-- FAQ -->
+    <section id="faq" class="reveal">
       <div class="section-head">
-        <h2>Downloads</h2>
-        <p class="subtitle">Official KK ATS release channels. Every app is 100% free and ad-free.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card glass glass-hover">
-          <span class="badge badge-launch">Windows 10 / 11 (x64)</span>
-          <h3>LUMA Video Player</h3>
-          <p><strong>Version 1.0.0</strong><br/>Launching soon on the official Microsoft Store with automatic updates and verified Windows signing.</p>
-          <div class="card-footer">
-            <a id="dlLumaBtn" class="btn btn-accent" target="_blank" rel="noopener">Launching Soon on Microsoft Store</a>
-          </div>
-        </div>
-
-        <div class="card glass glass-hover">
-          <span class="badge badge-soon">Android</span>
-          <h3>KK Safe</h3>
-          <p><strong>Offline Personal Vault</strong><br/>Direct KK ATS release is coming soon. Official download links will be published right here.</p>
-          <div class="card-footer" id="dlKkSafeWrap">
-            <span class="btn btn-disabled">Coming Soon</span>
-          </div>
-        </div>
-
-        <div class="card glass glass-hover">
-          <span class="badge badge-beta">Android &amp; Windows</span>
-          <h3>Sora File Transfer</h3>
-          <p><strong>Testing Phase</strong><br/>Currently undergoing internal stability and speed testing. Official downloads will appear here at launch.</p>
-          <div class="card-footer">
-            <span class="btn btn-disabled">Testing Phase</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ABOUT ==================== -->
-    <section id="view-about" class="view">
-      <div class="section-head">
-        <h2>About KK ATS</h2>
-        <p class="subtitle">Secure. Protect. Prevail.</p>
-      </div>
-
-      <div class="grid-2">
-        <div class="card glass">
-          <h3>Hi, I'm Kiran Kishore</h3>
-          <p>
-            I'm an independent developer from India building clean, lightweight desktop and mobile applications under
-            <strong>KK ATS (Advanced Tough Systems)</strong>.
-          </p>
-          <p>
-            Too much modern software is loud, bloated, subscription-locked, or quietly tracking users in the background.
-            KK ATS exists to offer a quieter alternative — focused tools that launch fast, look serene, work completely
-            offline, and remain free for everyone regardless of budget.
-          </p>
-        </div>
-
-        <div class="card glass">
-          <h3>The KK ATS Standard</h3>
-          <ul class="feature-list" style="grid-template-columns:1fr;">
-            <li><strong>Zero Telemetry &amp; Zero Ads</strong>No tracking pixels, no behavioral analytics, no ad banners.</li>
-            <li><strong>Offline-First Architecture</strong>Your media, files, and settings stay strictly on your own device.</li>
-            <li><strong>Calm, Intentional Design</strong>Minimalist interfaces inspired by liquid glass clarity — built for focus and peace of mind.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== HELP & FEEDBACK ==================== -->
-    <section id="view-help" class="view">
-      <div class="section-head">
-        <h2>Help &amp; Feedback</h2>
-        <p class="subtitle">Quick answers, bug reports, and direct contact with the developer.</p>
-      </div>
-
-      <div class="grid-2">
         <div>
-          <div class="faq-item glass open">
-            <button class="faq-q">Are KK ATS apps really 100% free without ads? <span class="faq-plus">+</span></button>
-            <div class="faq-a">Yes. LUMA, KK Safe, and Sora are completely free with no paywalls, no ads, and no tracking. Optional voluntary support is always appreciated, never required.</div>
-          </div>
-          <div class="faq-item glass">
-            <button class="faq-q">Does LUMA collect any watch history or telemetry? <span class="faq-plus">+</span></button>
-            <div class="faq-a">Never. Your resume timestamps, bookmarks, and preferences are saved strictly as local files on your own Windows PC and are never sent anywhere.</div>
-          </div>
-          <div class="faq-item glass">
-            <button class="faq-q">How do updates work for LUMA Video Player? <span class="faq-plus">+</span></button>
-            <div class="faq-a">Once live on the Microsoft Store, LUMA app updates are delivered automatically (or manually anytime from the Microsoft Store). For online streaming and saving, you can also click the optional one-click <strong>Update Stream &amp; Download Engine</strong> button inside Settings whenever needed.</div>
-          </div>
-          <div class="faq-item glass">
-            <button class="faq-q">When will KK Safe and Sora be available to download here? <span class="faq-plus">+</span></button>
-            <div class="faq-a">KK Safe is preparing for its updated KK ATS release, and Sora is actively in its testing phase across Android and Windows. Both will appear on the Downloads page once ready.</div>
-          </div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Clear answers on installation, updates, and privacy.</p>
         </div>
+      </div>
 
-        <div class="card glass" style="align-self:start;">
-          <h3>Send Feedback or Report a Bug</h3>
+      <div class="faq-list">
+        <details class="faq-item glass">
+          <summary>How do updates work on Windows and Android?</summary>
           <p>
-            Spotted an issue, have a feature idea, or just want to say hello? Send an email directly to KK ATS —
-            every message is read personally.
+            On Windows, the Microsoft Store handles updates automatically in the background. On Android, LUMA silently checks a tiny version file when online and opens a calm Liquid Glass popup with the changelog and a one-tap update button—preserving all your settings, bookmarks, and watch history.
           </p>
-          <div class="upi-chip" style="margin-top:6px;">
-            <span style="font-size:13px; color:var(--text-primary); word-break:break-all;">kkadvancedtoughsystems@gmail.com</span>
-            <button class="btn btn-sm btn-accent" id="copyEmailBtn">Copy</button>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
-            <a class="btn btn-accent" href="mailto:kkadvancedtoughsystems@gmail.com?subject=KK%20ATS%20Feedback">Open Mail App</a>
-            <a class="btn" href="privacy.html">Read Privacy Policy</a>
-          </div>
-        </div>
+        </details>
+
+        <details class="faq-item glass">
+          <summary>Why does Android show an "Unknown apps" prompt on first install?</summary>
+          <p>
+            Android shows that standard prompt for any independent APK downloaded directly from a developer's website instead of Google Play. LUMA is permanently signed with the official KK ATS release key and contains zero ads or tracking SDKs.
+          </p>
+        </details>
+
+        <details class="faq-item glass">
+          <summary>Do KK ATS apps work completely offline?</summary>
+          <p>
+            Yes. Local playback, subtitles, bookmarks, SORA local transfers, and HUSH vault storage are engineered to run 100% offline. On LUMA Android, internet access is only used when you choose to stream a URL, download media, or check for app updates.
+          </p>
+        </details>
+
+        <details class="faq-item glass">
+          <summary>What happened to KK Safe?</summary>
+          <p>
+            KK Safe has been retired so we could rebuild our privacy vault from scratch with cleaner architecture and Liquid Glass design under a new name: <strong>HUSH</strong>.
+          </p>
+        </details>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer>
-    <span>© 2026 KK ATS · Kiran Kishore. Built offline-first with zero tracking.</span>
-    <div class="footer-links">
-      <button data-nav="home">Home</button>
-      <button data-nav="apps">Apps</button>
-      <button data-nav="download">Download</button>
-      <button data-nav="help">Help</button>
-      <a href="privacy.html">Privacy Policy</a>
-      <button id="footerSupportBtn">Support Me</button>
+    <div class="container footer-row">
+      <div>
+        <strong style="color: var(--text-primary);">KK ATS</strong> — Advanced Tough Systems · Built by Kiran Kishore
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:kkadvancedtoughsystems@gmail.com">kkadvancedtoughsystems@gmail.com</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Support Modal -->
-  <div class="modal-backdrop" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
-    <div class="modal-box glass">
-      <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
-        <h3 id="supportTitle">Support KK ATS</h3>
-        <button class="btn btn-sm" id="closeSupportBtn" aria-label="Close">×</button>
-      </div>
-      <p style="font-size:13.5px; color:var(--text-secondary);">
-        Every KK ATS app is 100% free and ad-free. If my work makes your day a little calmer, you can optionally support independent development via UPI.
-      </p>
-      <div class="qr-box">
-        <img id="upiQrImg" alt="UPI QR Code for kirankishore907@oksbi" />
-      </div>
-      <div class="upi-chip">
-        <div style="text-align:left;">
-          <div style="font-size:11px; color:var(--text-muted);">UPI ID (India)</div>
-          <div style="font-size:14px; font-weight:600;">kirankishore907@oksbi</div>
-        </div>
-        <button class="btn btn-sm btn-accent" id="copyUpiBtn">Copy UPI</button>
-      </div>
-      <a class="btn" style="width:100%;" href="upi://pay?pa=kirankishore907@oksbi&pn=Kiran%20Kishore&tn=Support%20KK%20ATS&cu=INR">
-        Open in UPI App (Mobile)
-      </a>
-    </div>
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lightboxImg" src="" alt="Expanded preview" />
   </div>
-
-  <!-- Lightbox for Screenshots -->
-  <div class="modal-backdrop" id="lightboxModal">
-    <img id="lightboxImg" class="lightbox-img" alt="App Screenshot Preview" />
-  </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // EASY RELEASE SETTINGS — Change these anytime an app goes live
-    // =========================================================================
-    const SITE_CONFIG = {
-      lumaStoreUrl: "https://apps.microsoft.com/detail/9N5J9MZGXF3C",
-      lumaIsLive: false,     // Change to true once Microsoft Store approves LUMA
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const msBadge = document.getElementById("msStoreBadge");
+      const ambientPhoto = document.getElementById("ambientPhoto");
+      const heroBanner = document.getElementById("heroBanner");
 
-      kksafeDownloadUrl: "", // Paste a direct download or store URL when ready
-      upiId: "kirankishore907@oksbi",
-      email: "kkadvancedtoughsystems@gmail.com"
-    };
-
-    const views = ["home", "apps", "download", "about", "help"];
-    let activeAppTheme = "luma";
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
-    }
-
-    function navigateTo(viewName) {
-      if (!views.includes(viewName)) viewName = "home";
-      views.forEach(v => {
-        document.getElementById("view-" + v).classList.toggle("active", v === viewName);
-      });
-      document.querySelectorAll(".nav-link[data-nav]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.nav === viewName);
-      });
-      document.body.dataset.theme = viewName === "apps" ? activeAppTheme : "studio";
-      document.getElementById("navLinks").classList.remove("open");
-      if (location.hash !== "#" + viewName) history.replaceState(null, "", "#" + viewName);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function selectAppTab(appKey) {
-      activeAppTheme = appKey;
-      document.body.dataset.theme = appKey;
-      document.querySelectorAll(".app-tab").forEach(t => t.classList.toggle("active", t.dataset.appTab === appKey));
-      document.querySelectorAll(".app-panel").forEach(p => p.classList.toggle("active", p.id === "app-" + appKey));
-    }
-
-    // Wire Navigation
-    document.querySelectorAll("[data-nav]").forEach(el => {
-      el.addEventListener("click", e => { e.preventDefault(); navigateTo(el.dataset.nav); });
-    });
-    document.querySelectorAll("[data-open-app]").forEach(el => {
-      el.addEventListener("click", () => {
-        selectAppTab(el.dataset.openApp);
-        navigateTo("apps");
-      });
-    });
-    document.querySelectorAll(".app-tab").forEach(tab => {
-      tab.addEventListener("click", () => selectAppTab(tab.dataset.appTab));
-    });
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      document.getElementById("navLinks").classList.toggle("open");
-    });
-
-    // Wire Release Status Buttons
-    const dlLuma = document.getElementById("dlLumaBtn");
-    if (SITE_CONFIG.lumaIsLive) {
-      dlLuma.href = SITE_CONFIG.lumaStoreUrl;
-      dlLuma.textContent = "Get on Microsoft Store";
-      document.getElementById("lumaStatusBadge").textContent = "v1.0.0 · Live on Microsoft Store";
-      document.getElementById("lumaStatusBadge").className = "badge badge-live";
-    } else {
-      dlLuma.removeAttribute("href");
-      dlLuma.classList.add("btn-disabled");
-      dlLuma.textContent = "Launching Soon on Microsoft Store";
-    }
-
-    if (SITE_CONFIG.kksafeDownloadUrl) {
-      document.getElementById("dlKkSafeWrap").innerHTML =
-        `<a class="btn btn-accent" href="${SITE_CONFIG.kksafeDownloadUrl}" target="_blank" rel="noopener">Download KK Safe</a>`;
-    }
-
-    // FAQ Accordion
-    document.querySelectorAll(".faq-q").forEach(btn => {
-      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
-    });
-
-    // Support Modal
-    const supportModal = document.getElementById("supportModal");
-    let qrLoaded = false;
-    function openSupport() {
-      if (!qrLoaded) {
-        const upiUri = encodeURIComponent(`upi://pay?pa=${SITE_CONFIG.upiId}&pn=Kiran Kishore&tn=Support KK ATS&cu=INR`);
-        document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=${upiUri}`;
-        qrLoaded = true;
+      // 1. Dark / Light Mode Toggle (persisted + synced to Microsoft Store badge)
+      function applyTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        localStorage.setItem("kkats_theme", mode);
+        const isDark = mode === "dark";
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeLabel.textContent = isDark ? "Light" : "Dark";
+        if (msBadge) {
+          msBadge.setAttribute("theme", isDark ? "light" : "dark");
+        }
       }
-      supportModal.classList.add("open");
-    }
-    document.getElementById("openSupportBtn").addEventListener("click", openSupport);
-    document.getElementById("footerSupportBtn").addEventListener("click", openSupport);
-    document.getElementById("closeSupportBtn").addEventListener("click", () => supportModal.classList.remove("open"));
-    supportModal.addEventListener("click", e => { if (e.target === supportModal) supportModal.classList.remove("open"); });
 
-    // Lightbox
-    const lightbox = document.getElementById("lightboxModal");
-    const lightboxImg = document.getElementById("lightboxImg");
-    document.querySelectorAll("[data-lightbox]").forEach(card => {
-      card.addEventListener("click", () => {
-        lightboxImg.src = card.dataset.lightbox;
-        lightbox.classList.add("open");
+      applyTheme(localStorage.getItem("kkats_theme") || "dark");
+      toggleBtn.addEventListener("click", () => {
+        applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
-    });
-    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 
-    // Copy buttons
-    document.getElementById("copyUpiBtn").addEventListener("click", () => {
-      navigator.clipboard.writeText(SITE_CONFIG.upiId).then(() => showToast("Copied UPI ID: " + SITE_CONFIG.upiId));
-    });
-    document.getElementById("copyEmailBtn").addEventListener("click", () => {
-      navigator.clipboard.writeText(SITE_CONFIG.email).then(() => showToast("Email copied to clipboard"));
-    });
+      // 2. Automatic Photo Color Palette Extractor (adapts glass glow to active image)
+      function extractPaletteFromImage(imgEl) {
+        try {
+          if (!imgEl || !imgEl.complete || !imgEl.naturalWidth) return;
+          const canvas = document.createElement("canvas");
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (!ctx) return;
+          canvas.width = 24;
+          canvas.height = 14;
+          ctx.drawImage(imgEl, 0, 0, 24, 14);
+          const data = ctx.getImageData(0, 0, 24, 14).data;
+          let r1 = 0, g1 = 0, b1 = 0, c1 = 0;
+          let r2 = 0, g2 = 0, b2 = 0, c2 = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i], g = data[i + 1], b = data[i + 2];
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            if (lum > 36 && lum < 220) {
+              if (i < data.length / 2) {
+                r1 += r; g1 += g; b1 += b; c1++;
+              } else {
+                r2 += r; g2 += g; b2 += b; c2++;
+              }
+            }
+          }
+          if (c1 > 0) {
+            const br1 = Math.min(255, Math.round((r1 / c1) * 1.25));
+            const bg1 = Math.min(255, Math.round((g1 / c1) * 1.28));
+            const bb1 = Math.min(255, Math.round((b1 / c1) * 1.35));
+            root.style.setProperty("--dyn-1", `${br1}, ${bg1}, ${bb1}`);
+          }
+          if (c2 > 0) {
+            const br2 = Math.min(255, Math.round((r2 / c2) * 1.35));
+            const bg2 = Math.min(255, Math.round((g2 / c2) * 1.40));
+            const bb2 = Math.min(255, Math.round((b2 / c2) * 1.45));
+            root.style.setProperty("--dyn-2", `${br2}, ${bg2}, ${bb2}`);
+          }
+        } catch (_) {}
+      }
 
-    // Load initial hash route
-    const initialHash = location.hash.replace("#", "");
-    if (views.includes(initialHash)) navigateTo(initialHash);
+      if (heroBanner) {
+        if (heroBanner.complete) extractPaletteFromImage(heroBanner);
+        else heroBanner.addEventListener("load", () => extractPaletteFromImage(heroBanner));
+      }
+
+      // 3. Auto-Sync Android Button & Version with luma-version.json
+      fetch("luma-version.json?t=" + Date.now())
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const android = data && (data.android || data);
+          if (!android) return;
+          const badge = document.getElementById("androidVersionBadge");
+          const btn = document.getElementById("androidDownloadBtn");
+          if (android.versionName) {
+            if (badge) badge.textContent = "v" + android.versionName + " · arm64-v8a";
+            if (btn) btn.textContent = "Download LUMA Android (v" + android.versionName + ")";
+          }
+          if (android.apkUrl && btn) {
+            btn.href = android.apkUrl;
+          }
+        })
+        .catch(() => {});
+
+      // 4. Showcase Lightbox + Live Ambient Backdrop Shift on Hover
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      document.querySelectorAll(".shot-card").forEach((card) => {
+        const src = card.getAttribute("data-full");
+        const thumb = card.querySelector("img");
+        card.addEventListener("mouseenter", () => {
+          if (ambientPhoto && src) ambientPhoto.src = src;
+          if (thumb) extractPaletteFromImage(thumb);
+        });
+        card.addEventListener("mouseleave", () => {
+          if (ambientPhoto) ambientPhoto.src = "kkats-banner.jpg";
+          if (heroBanner) extractPaletteFromImage(heroBanner);
+        });
+        card.addEventListener("click", () => {
+          lightboxImg.src = src;
+          lightbox.classList.add("open");
+        });
+      });
+      lightbox.addEventListener("click", () => {
+        lightbox.classList.remove("open");
+        lightboxImg.src = "";
+      });
+
+      // 5. Smooth Scroll Reveal
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("visible");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("visible"));
+      }
+    })();
   </script>
 </body>
 </html>
