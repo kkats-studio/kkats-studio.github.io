@@ -21,7 +21,21 @@
     ]
   },
   "windows": {
+    "versionName": "1.1.0",
     "storeId": "9N5J9MZGXF3C",
-    "storeUrl": "https://apps.microsoft.com/detail/9N5J9MZGXF3C"
+    "storeUrl": "https://apps.microsoft.com/detail/9N5J9MZGXF3C",
+    "new": [
+      "Redesigned Liquid Glass active video player HUD with floating 4-tab settings drawer and Screen Lock",
+      "Built-in frosted Media Explorer with quick folders, drives, and search",
+      "Recently Played and Saved Bookmarks sections in the sidebar with gold light-beam timeline pins",
+      "Bundled Deno JS runtime and auto-updating yt-dlp for fast YouTube streaming and downloads"
+    ],
+    "improved": [
+      "100% Geist typography across all menus, controls, and subtitles",
+      "Auto-hiding window caption controls during video playback and pixel-centered player icons"
+    ],
+    "fixes": [
+      "Fixed invisible subtitles inside the Microsoft Store MSIX sandbox using writable fontconfig and Geist fallback"
+    ]
   }
 }
