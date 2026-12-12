@@ -2,22 +2,18 @@
   "android": {
     "versionCode": 5,
     "versionName": "1.1.0",
-    "apkUrl": "https://github.com/kkats-studio/kkats-studio.github.io/releases/download/v1.0.0/app-arm64-v8a-release.apk",
+    "apkUrl": "https://github.com/kkats-studio/kkats-studio.github.io/releases/download/v1.1.0/LUMA-Android-v1.1.0-arm64.apk",
     "new": [
-      "Signature LUMA light-beam progress bar with inline bookmark pins",
-      "Dedicated Bookmarks and Recently Watched screens with per-video history removal",
-      "Network URL streaming with manual quality, audio language, and caption selection",
-      "Built-in media downloader with Share-to-LUMA support",
-      "Frosted Liquid Glass in-app auto-updater"
+      "Snaptube-style 2-step translucent Share popup over Instagram & YouTube (zero feed refresh)",
+      "Pause, Resume, and Cancel controls in the Media Downloader",
+      "Clean navigation split: local Downloads in the bottom bar, online Downloader and history in the sidebar"
     ],
     "improved": [
-      "Smoothly calibrated brightness and volume swipe gestures up to 200% boost",
-      "Cleaner 16:9 player HUD with File Info in the top-right row",
-      "Three-dot file menu for File Info, Favorite, Copy, Move, and Delete"
+      "Upgraded multi-fragment social media downloads with automatic Instagram & YouTube URL cleaning",
+      "Persistent Downloaded history section tracking platform, format, and 1-tap playback"
     ],
     "fixes": [
-      "Bundled Geist font extracted for libmpv so embedded, external, and dual subtitles render cleanly",
-      "Permanent KK ATS release signing for seamless in-place future updates"
+      "Android 15 background download stability while browsing other apps"
     ]
   },
   "windows": {
