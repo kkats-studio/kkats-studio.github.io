@@ -1,0 +1,20 @@
+{
+  "android": {
+    "versionCode": 4,
+    "versionName": "1.0.3",
+    "apkUrl": "https://github.com/kkats-studio/kkats-studio.github.io/releases/download/v1.0.3/Files-by-KK-ATS-v1.0.3-arm64.apk",
+    "new": [
+      "Compact centered vertical Brightness & Volume sliders in the built-in Media3 video player",
+      "Effortless anywhere-on-screen horizontal swipe with velocity & live slide feedback for next/previous video",
+      "Overhauled Safe Folder: instant atomic cut/move in & out, 3-column date-grouped gallery with real video playback, and long-press Restore & Delete",
+      "Per-folder & per-category memorized Sort + List/Grid view settings"
+    ],
+    "improved": [
+      "Instant 0ms startup with cached storage snapshot and in-memory directory listing",
+      "Bounded 256px gallery thumbnails and lazy on-demand duplicate hashing for smooth scrolling"
+    ],
+    "fixes": [
+      "Fixed Workspace 'See All' crash and placed separate Internal Storage & SD Card cards cleanly at the bottom"
+    ]
+  }
+}
