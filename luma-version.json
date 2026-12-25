@@ -1,20 +1,40 @@
 {
   "android": {
-    "versionCode": 4,
-    "versionName": "1.0.3",
-    "apkUrl": "https://github.com/kkats-studio/kkats-studio.github.io/releases/download/v1.0.3/Files-by-KK-ATS-v1.0.3-arm64.apk",
+    "versionCode": 5,
+    "versionName": "1.1.0",
+    "apkUrl": "https://github.com/kkats-studio/kkats-studio.github.io/releases/download/v1.1.0/LUMA-Android-v1.1.0-arm64.apk",
     "new": [
-      "Compact centered vertical Brightness & Volume sliders in the built-in Media3 video player",
-      "Effortless anywhere-on-screen horizontal swipe with velocity & live slide feedback for next/previous video",
-      "Overhauled Safe Folder: instant atomic cut/move in & out, 3-column date-grouped gallery with real video playback, and long-press Restore & Delete",
-      "Per-folder & per-category memorized Sort + List/Grid view settings"
+      "Snaptube-style 2-step translucent Share popup over Instagram & YouTube (zero feed refresh)",
+      "Pause, Resume, and Cancel controls in the Media Downloader",
+      "Clean navigation split: local Downloads in the bottom bar, online Downloader and history in the sidebar"
     ],
     "improved": [
-      "Instant 0ms startup with cached storage snapshot and in-memory directory listing",
-      "Bounded 256px gallery thumbnails and lazy on-demand duplicate hashing for smooth scrolling"
+      "Upgraded multi-fragment social media downloads with automatic Instagram & YouTube URL cleaning",
+      "Persistent Downloaded history section tracking platform, format, and 1-tap playback"
     ],
     "fixes": [
-      "Fixed Workspace 'See All' crash and placed separate Internal Storage & SD Card cards cleanly at the bottom"
+      "Android 15 background download stability while browsing other apps"
+    ]
+  },
+  "windows": {
+    "versionName": "1.2.0",
+    "storeId": "9N5J9MZGXF3C",
+    "storeUrl": "https://apps.microsoft.com/detail/9N5J9MZGXF3C",
+    "new": [
+      "Adaptive Playback Engine — automatically calibrates 4K HDR tone mapping (Hable), scaling, deinterlacing, and surround-to-stereo downmix per file",
+      "Audio Studio Mode for FLAC, WAV, MP3, and lossless audio with persistent EQ, Binaural Crossfeed, and Dynamic Range Compression",
+      "Dark, Light, and System Default themes with matching Sanctuary canvas",
+      "High-DPI LUMA File Explorer icons for associated video and audio files, Skip Intro, and live Playback Diagnostics (Tab)"
+    ],
+    "improved": [
+      "ReadyToRun pre-compilation, non-blocking keyframe timeline scrubbing, and full-width straight progress bar",
+      "VLC-style audio, video, and subtitle track labels including container titles, language names, codecs, [SDH], and [Forced] tags",
+      "Studio-grade Preferences interface with native ASS/SSA styling preservation and Manual Pipeline Overrides"
+    ],
+    "fixes": [
+      "Fixed cold-start File Explorer video launches falsely displaying the audio visualizer",
+      "Fixed blank hover timeline previews on 10-bit 4K HDR movies",
+      "Fixed subtitle rendering inside Microsoft Store MSIX builds and playback resume memory across restarts"
     ]
   }
 }
