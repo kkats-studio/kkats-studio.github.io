@@ -3,53 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — KK ATS (LUMA, SORA &amp; HUSH)</title>
-  <meta name="description" content="Privacy Policy for KK ATS applications including LUMA Video Player, SORA, and HUSH." />
+  <title>Privacy Policy — KK ATS (Files, SORA &amp; LUMA)</title>
+  <meta name="description" content="Privacy Policy for KK ATS applications including Files by KK ATS, SORA File Sharing, and LUMA Video Player." />
   <link rel="icon" type="image/png" href="kk-favicon.png" />
   <link rel="apple-touch-icon" href="kk-favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("kkats_theme");
+        var theme = (saved === "light" || saved === "dark") ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
       --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --theme-h: 256;
+      --theme-s: 76%;
     }
 
-    [data-theme="dark"] {
-      --bg-base: #050a12;
-      --ambient-opacity: 0.38;
-      --ambient-filter: blur(90px) saturate(155%) brightness(0.72);
-      --glass-bg: rgba(12, 22, 38, 0.56);
-      --glass-inner: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(210, 232, 255, 0.16);
-      --glass-border-top: rgba(255, 255, 255, 0.28);
-      --glass-border-strong: rgba(130, 196, 255, 0.42);
-      --text-primary: #f4f8ff;
-      --text-secondary: rgba(218, 232, 250, 0.84);
-      --text-muted: rgba(164, 192, 224, 0.70);
-      --accent: #82c4ff;
-      --divider: rgba(200, 226, 255, 0.12);
-      --shadow: 0 20px 56px rgba(0, 0, 0, 0.48);
-      --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #0b0818;
+      --bg-scrim: linear-gradient(180deg, rgba(12, 8, 28, 0.56) 0%, rgba(10, 7, 22, 0.84) 100%);
+      --bg-img-filter: saturate(1.04) brightness(0.92);
+      --glass-bg: rgba(24, 18, 46, 0.52);
+      --glass-inner: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.17);
+      --glass-border-top: rgba(255, 255, 255, 0.32);
+      --glass-border-accent: hsla(var(--theme-h), var(--theme-s), 76%, 0.48);
+      --text-primary: #f7f6ff;
+      --text-secondary: rgba(235, 232, 252, 0.86);
+      --text-muted: rgba(206, 198, 236, 0.72);
+      --accent: hsl(var(--theme-h), var(--theme-s), 78%);
+      --accent-soft: hsla(var(--theme-h), var(--theme-s), 74%, 0.16);
+      --divider: rgba(255, 255, 255, 0.12);
+      --shadow: 0 22px 54px rgba(5, 3, 14, 0.46);
+      --inset: inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
 
-    [data-theme="light"] {
-      --bg-base: #e8f1fa;
-      --ambient-opacity: 0.24;
-      --ambient-filter: blur(96px) saturate(145%) brightness(1.18);
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-inner: rgba(255, 255, 255, 0.55);
-      --glass-border: rgba(28, 76, 138, 0.14);
-      --glass-border-top: rgba(255, 255, 255, 0.95);
-      --glass-border-strong: rgba(29, 98, 204, 0.34);
-      --text-primary: #0b192c;
-      --text-secondary: rgba(20, 44, 74, 0.84);
-      --text-muted: rgba(58, 86, 120, 0.78);
-      --accent: #1d62cc;
-      --divider: rgba(28, 76, 138, 0.12);
-      --shadow: 0 16px 42px rgba(16, 44, 84, 0.10);
-      --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #efeaf8;
+      --bg-scrim: linear-gradient(180deg, rgba(246, 242, 255, 0.80) 0%, rgba(241, 236, 250, 0.94) 100%);
+      --bg-img-filter: saturate(0.94) brightness(1.16);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-inner: rgba(255, 255, 255, 0.66);
+      --glass-border: rgba(58, 38, 114, 0.14);
+      --glass-border-top: rgba(255, 255, 255, 0.96);
+      --glass-border-accent: hsla(var(--theme-h), 64%, 46%, 0.36);
+      --text-primary: #17102c;
+      --text-secondary: rgba(34, 24, 66, 0.86);
+      --text-muted: rgba(74, 62, 110, 0.78);
+      --accent: hsl(var(--theme-h), 68%, 44%);
+      --accent-soft: hsla(var(--theme-h), 68%, 48%, 0.12);
+      --divider: rgba(58, 38, 114, 0.12);
+      --shadow: 0 18px 44px rgba(38, 24, 82, 0.11);
+      --inset: inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     *, *::before, *::after {
@@ -60,7 +75,7 @@
     }
 
     body {
-      background: var(--bg-base);
+      background-color: var(--bg-base);
       color: var(--text-primary);
       line-height: 1.68;
       min-height: 100vh;
@@ -69,35 +84,37 @@
       transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: var(--font); border: none; background: none; color: inherit; }
+
+    .stage-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
     }
 
-    a:hover {
-      text-decoration: underline;
+    .stage-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      filter: var(--bg-img-filter);
+      display: block;
     }
 
-    .ambient-stage {
+    .stage-scrim {
       position: fixed;
       inset: 0;
       z-index: -1;
-      overflow: hidden;
       pointer-events: none;
-    }
-
-    .ambient-photo {
-      position: absolute;
-      inset: -12%;
-      width: 124%;
-      height: 124%;
-      object-fit: cover;
-      opacity: var(--ambient-opacity);
-      filter: var(--ambient-filter);
+      background: var(--bg-scrim);
     }
 
     .container {
-      width: min(840px, 92%);
+      width: min(860px, 92%);
       margin: 0 auto;
     }
 
@@ -105,14 +122,14 @@
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       border-top-color: var(--glass-border-top);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      box-shadow: var(--shadow), var(--inset-highlight);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: var(--shadow), var(--inset);
     }
 
     .top-bar {
-      margin: 16px auto 26px;
-      padding: 10px 14px;
+      margin: 20px auto 26px;
+      padding: 10px 16px;
       border-radius: 999px;
       display: flex;
       align-items: center;
@@ -123,45 +140,60 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       color: var(--text-primary);
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
-    .brand:hover {
-      text-decoration: none;
-    }
+    .brand:hover { text-decoration: none; }
 
     .brand img {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--glass-border-strong);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--glass-border-accent);
+      object-fit: cover;
     }
 
-    .theme-btn {
+    .theme-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
+      gap: 7px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--glass-border);
       background: var(--glass-inner);
       color: var(--text-primary);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
     }
 
     .policy-card {
       border-radius: 28px;
-      padding: clamp(22px, 4vw, 36px);
-      margin-bottom: 44px;
+      padding: clamp(24px, 4vw, 38px);
+      margin-bottom: 48px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--glass-border-accent);
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
       font-weight: 600;
       letter-spacing: -0.025em;
       margin-bottom: 6px;
@@ -176,15 +208,15 @@
     }
 
     h2 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 600;
-      margin: 24px 0 8px;
+      margin: 26px 0 8px;
       color: var(--text-primary);
     }
 
     p, li {
       color: var(--text-secondary);
-      font-size: 0.93rem;
+      font-size: 0.94rem;
     }
 
     ul {
@@ -193,38 +225,47 @@
       gap: 6px;
     }
 
+    code {
+      font-size: 0.86em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--glass-inner);
+      border: 1px solid var(--glass-border);
+    }
+
     .highlight {
       margin: 18px 0;
-      padding: 14px 16px;
+      padding: 15px 18px;
       border-radius: 16px;
-      background: var(--glass-inner);
-      border: 1px solid var(--glass-border-strong);
-      font-size: 0.92rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border-accent);
+      font-size: 0.93rem;
       color: var(--text-primary);
     }
   </style>
 </head>
 <body>
 
-  <div class="ambient-stage" aria-hidden="true">
-    <img class="ambient-photo" src="kkats-banner.jpg" alt="" />
+  <div class="stage-bg" aria-hidden="true">
+    <img src="hero-bg.png" alt="" decoding="async" />
   </div>
+  <div class="stage-scrim" aria-hidden="true"></div>
 
   <div class="container">
-    <nav class="top-bar glass">
+    <nav class="top-bar glass" aria-label="Privacy navigation">
       <a href="index.html" class="brand">
         <img src="kk-favicon.png" alt="KK ATS" />
         <span>← Back to KK ATS</span>
       </a>
-      <button id="themeToggle" class="theme-btn" type="button" aria-label="Switch color theme">
-        <span id="themeIcon">☀️</span>
-        <span id="themeLabel">Light</span>
+      <button id="themeToggle" class="theme-pill" type="button" aria-label="Switch Dark or Light theme">
+        <span id="themeLabel">Light Mode</span>
       </button>
     </nav>
 
     <main class="policy-card glass">
+      <div class="kicker">Privacy First · Zero Telemetry</div>
       <h1>Privacy Policy</h1>
-      <div class="meta">Effective Date: December 11, 2026 · Applies to LUMA Video Player, SORA, HUSH, and kkats-studio.github.io</div>
+      <div class="meta">Effective Date: December 25, 2026 · Applies to Files by KK ATS, SORA File Sharing, LUMA Video Player, and kkats-studio.github.io</div>
 
       <div class="highlight">
         <strong>Short version:</strong> KK ATS does not collect, store, sell, or share your personal data. All KK ATS applications contain zero advertisements, zero user accounts, and zero analytics or tracking SDKs.
@@ -235,25 +276,33 @@
         We do not collect names, email addresses, device identifiers, location data, watch history, file names, transfer logs, crash telemetry, or behavioral analytics from any KK ATS application.
       </p>
 
-      <h2>2. LUMA Video Player (Windows, Android, Linux &amp; macOS)</h2>
+      <h2>2. Files by KK ATS (Android)</h2>
+      <p>
+        Files by KK ATS requests <em>All Files Access</em> strictly so you can browse, organize, search, compress, extract, and manage your own local storage (Internal Storage and SD Card) in real time.
+      </p>
+      <ul>
+        <li>Your unlimited Starred items, Workspace pins, per-folder sort/view preferences, Trash index, and Safe Folder files stay strictly on your own device with zero cloud sync or external servers.</li>
+        <li>Optional on-device text recognition (OCR) runs locally on your phone to help you search screenshots offline.</li>
+        <li>Internet access is used only when you manually tap <strong>Check for Updates</strong> to read <code>files-version.json</code> on this website.</li>
+      </ul>
+
+      <h2>3. SORA File Sharing (Android &amp; Windows)</h2>
+      <p>
+        SORA transfers files directly between your devices over a local Wi-Fi or hotspot connection. Files never pass through any cloud server, relay, or third-party service.
+      </p>
+      <ul>
+        <li>On Windows, Microsoft Store may independently collect standard store download diagnostics under Microsoft's own privacy statement.</li>
+      </ul>
+
+      <h2>4. LUMA Video Player (Android &amp; Windows)</h2>
       <p>
         LUMA accesses local video and audio files strictly to index your folders, render thumbnails, load external subtitles, and play your media offline.
       </p>
       <ul>
         <li>Preferences, favorites, bookmarks, and playback resume timestamps remain strictly on your device.</li>
-        <li>On Android, optional internet access is used only when you choose to stream a network URL, download media, refresh the downloader engine, or check <code>luma-version.json</code> for app updates.</li>
+        <li>On Android, optional internet access is used only when you choose to stream a network URL, download media, or check <code>luma-version.json</code> for app updates.</li>
         <li>On Windows, Microsoft Store may independently collect standard store download diagnostics under Microsoft's own privacy statement.</li>
       </ul>
-
-      <h2>3. SORA (Offline File Transfer)</h2>
-      <p>
-        SORA transfers files directly between your devices over a local Wi-Fi or hotspot connection. Files never pass through any cloud server, relay, or third-party service.
-      </p>
-
-      <h2>4. HUSH (Offline Privacy Vault)</h2>
-      <p>
-        HUSH is engineered as a 100% offline local vault. All locking, encryption, and media storage happen strictly on your own device with zero cloud backups or external servers.
-      </p>
 
       <h2>5. Website (kkats-studio.github.io)</h2>
       <p>
@@ -272,18 +321,16 @@
     (function () {
       const root = document.documentElement;
       const toggleBtn = document.getElementById("themeToggle");
-      const themeIcon = document.getElementById("themeIcon");
-      const themeLabel = document.getElementById("themeLabel");
+      const label = document.getElementById("themeLabel");
 
       function applyTheme(mode) {
-        root.setAttribute("data-theme", mode);
-        localStorage.setItem("kkats_theme", mode);
-        const isDark = mode === "dark";
-        themeIcon.textContent = isDark ? "☀️" : "🌙";
-        themeLabel.textContent = isDark ? "Light" : "Dark";
+        const clean = mode === "light" ? "light" : "dark";
+        root.setAttribute("data-theme", clean);
+        try { localStorage.setItem("kkats_theme", clean); } catch (_) {}
+        label.textContent = clean === "dark" ? "Light Mode" : "Dark Mode";
       }
 
-      applyTheme(localStorage.getItem("kkats_theme") || "dark");
+      applyTheme(root.getAttribute("data-theme") || "dark");
       toggleBtn.addEventListener("click", () => {
         applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
       });
